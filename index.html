@@ -8,8 +8,8 @@
       content="Simulador educativo de circuitos eléctricos domiciliarios sobre una grilla interactiva."
     />
     <title>Casa en práctica | Banco de circuitos</title>
-    <link rel="stylesheet" href="./styles.css?v=9" />
-    <script type="module" src="./src/main.js?v=9"></script>
+    <link rel="stylesheet" href="./styles.css?v=16" />
+    <script type="module" src="./src/main.js?v=20"></script>
   </head>
   <body>
     <div class="app-shell">
@@ -25,7 +25,7 @@
         </a>
         <div class="topbar-center">
           <span class="crumb">LABORATORIO</span><span class="crumb-separator">/</span>
-          <span>Esquema de iluminación</span>
+          <span id="crumbProyecto">Esquema de iluminación</span>
         </div>
         <div id="simulation-status" class="simulation-status" data-state="off">
           <span class="status-pulse" aria-hidden="true"></span>
@@ -56,7 +56,7 @@
                 <p class="eyebrow">COMPONENTES</p>
                 <h2 id="library-title">Biblioteca</h2>
               </div>
-              <span class="library-count">6</span>
+              <span class="library-count">11</span>
             </div>
             <p class="library-hint">Arrastrá al esquema o hacé clic para agregar; después podés moverlo.</p>
 
@@ -84,11 +84,72 @@
               </button>
             </section>
 
+            <section class="library-group" aria-labelledby="load-group-title">
+              <h3 id="load-group-title">Otras cargas</h3>
+              <button class="palette-item" type="button" data-add-type="stove">
+                <span class="palette-icon" aria-hidden="true">▦</span>
+                <span><b>Cocina eléctrica</b><small>2000 W · editable</small></span><span class="add-mark" aria-hidden="true">+</span>
+              </button>
+              <button class="palette-item" type="button" data-add-type="airConditioner">
+                <span class="palette-icon" aria-hidden="true">❄</span>
+                <span><b>Aire acondicionado</b><small>1500 W · editable</small></span><span class="add-mark" aria-hidden="true">+</span>
+              </button>
+              <button class="palette-item" type="button" data-add-type="heater">
+                <span class="palette-icon" aria-hidden="true">≋</span>
+                <span><b>Caloventor</b><small>2000 W · editable</small></span><span class="add-mark" aria-hidden="true">+</span>
+              </button>
+            </section>
+
+            <section class="library-group" aria-labelledby="outlet-group-title">
+              <h3 id="outlet-group-title">Tomacorriente y tierra</h3>
+              <button class="palette-item" type="button" data-add-type="socket">
+                <span class="palette-icon" aria-hidden="true">⋰⏚⋱</span>
+                <span><b>Tomacorriente 2P+T</b><small>220 V · L, N y PE</small></span><span class="add-mark" aria-hidden="true">+</span>
+              </button>
+              <button class="palette-item" type="button" data-add-type="earth">
+                <span class="palette-icon" aria-hidden="true">⏚</span>
+                <span><b>Tierra de protección</b><small>Referencia didáctica PE</small></span><span class="add-mark" aria-hidden="true">+</span>
+              </button>
+              <p class="earth-notice">PE: continuidad solamente; tensión y fallas a tierra no simuladas.</p>
+              <p class="earth-notice">Arrastrá la ficha del artefacto hasta el toma para enchufarla; arrastrala afuera para desenchufar.</p>
+            </section>
+
+            <section class="instrument-panel" aria-labelledby="multimeter-title">
+              <h3 id="multimeter-title">Multímetro didáctico</h3>
+              <label for="multimeter-mode">Medición</label>
+              <select id="multimeter-mode">
+                <option value="voltage">Tensión alterna (V)</option>
+                <option value="continuity">Continuidad</option>
+                <option value="current">Corriente en serie (A)</option>
+              </select>
+              <output id="multimeter-reading" aria-live="polite">—</output>
+              <p id="multimeter-help">Arrastrá las puntas roja y negra hasta bornes o cables.</p>
+              <p>Modelo ideal de 220 V. Corriente: inserción virtual en serie; nunca conectes un amperímetro real en paralelo. Continuidad: solo con alimentación desconectada.</p>
+              <button id="toggle-multimeter" type="button">Ocultar multímetro</button>
+            </section>
+            <form id="power-form" class="instrument-panel">
+              <h3>Potencia de la carga</h3>
+              <label id="power-label" for="power-input">Seleccioná una lámpara o carga</label>
+              <input id="power-input" type="number" min="0" step="any" disabled />
+              <button id="power-save" type="submit" disabled>Guardar potencia (W)</button>
+              <p id="power-message" aria-live="polite"></p>
+            </form>
+
             <section class="library-group" aria-labelledby="protection-group-title">
               <h3 id="protection-group-title">Protecciones</h3>
               <button class="palette-item" type="button" data-add-type="breaker">
                 <span class="palette-icon palette-breaker" aria-hidden="true"><i></i></span>
                 <span><b>Termomagnética</b><small>2 polos · didáctica</small></span>
+                <span class="add-mark" aria-hidden="true">+</span>
+              </button>
+              <button class="palette-item" type="button" data-add-type="breaker4">
+                <span class="palette-icon palette-breaker" aria-hidden="true"><i></i></span>
+                <span><b>Termomagnética 4P</b><small>Tetrapolar · trifásica</small></span>
+                <span class="add-mark" aria-hidden="true">+</span>
+              </button>
+              <button class="palette-item" type="button" data-add-type="differential4">
+                <span class="palette-icon palette-differential" aria-hidden="true"><i></i><i></i></span>
+                <span><b>Diferencial 4P</b><small>Tetrapolar · trifásica</small></span>
                 <span class="add-mark" aria-hidden="true">+</span>
               </button>
               <button class="palette-item" type="button" data-add-type="differential">
@@ -100,7 +161,7 @@
 
             <div class="wire-help">
               <span class="wire-help-icon" aria-hidden="true">↗</span>
-              <p><b>Editar esquema</b><span>Conectá dos bornes; seleccioná un cable para curvarlo o quitarlo, o un componente para eliminarlo.</span></p>
+              <p><b>Editar esquema</b><span>Elegí un borne, marcá puntos para el recorrido y elegí el borne de destino. Para desplazarte en el teléfono, deslizá sobre un espacio libre.</span></p>
             </div>
             <button id="reset-button" class="reset-button" type="button">
               <span aria-hidden="true">↻</span> Rearmar protecciones
@@ -122,10 +183,11 @@
                   <button id="zoom-in" class="zoom-button" type="button" aria-label="Acercar" title="Acercar">+</button>
                   <button id="zoom-fit" class="toolbar-button" type="button">Ver todo</button>
                 </div>
-                <button id="share-scheme" class="toolbar-button" type="button">Compartir</button>
-                <button id="reset-all" class="toolbar-button" type="button">Reiniciar todo</button>
                 <button id="curve-wire" class="toolbar-button" type="button" disabled>
                   Curvar cable
+                </button>
+                <button id="cancel-wire" class="toolbar-button" type="button" disabled>
+                  Cancelar trazado
                 </button>
                 <button id="remove-wire" class="toolbar-button" type="button" disabled>
                   Quitar cable
@@ -135,11 +197,17 @@
                 </button>
               </div>
             </div>
+            <div id="fault-alert" class="fault-alert" role="alert" hidden>
+              <strong>¡Cortocircuito entre fase y neutro!</strong>
+              <span id="fault-message"></span>
+              <button id="dismiss-fault" type="button">Entendido</button>
+            </div>
+            <div class="canvas-frame">
             <div class="canvas-viewport">
               <svg
                 id="schematic"
                 class="schematic"
-                viewBox="0 0 1400 1100"
+                viewBox="0 0 1400 1440"
                 role="application"
                 aria-label="Grilla de circuitos interactiva; arrastrá componentes para moverlos y conectá terminales"
                 tabindex="0"
@@ -172,8 +240,8 @@
                     <feGaussianBlur stdDeviation="11" />
                   </filter>
                 </defs>
-                <rect width="1400" height="1100" fill="#171a19" />
-                <rect width="1400" height="1100" fill="url(#major-grid)" />
+                <rect width="1400" height="1440" fill="#171a19" />
+                <rect width="1400" height="1440" fill="url(#major-grid)" />
                 <g id="panel-layer" aria-label="Tablero principal"></g>
                 <g id="wire-hit-layer" aria-label="Selección de conexiones"></g>
                 <g id="device-layer" aria-label="Componentes"></g>
@@ -181,14 +249,25 @@
                 <g id="lamp-layer" aria-label="Lámparas"></g>
                 <g id="lamp-connection-layer" aria-label="Conexiones en bornes de lámpara"></g>
                 <g id="terminal-layer" aria-label="Bornes interactivos"></g>
+                <g id="plug-layer" aria-label="Fichas de artefactos"></g>
+                <g id="multimeter-layer" aria-label="Multímetro didáctico"></g>
               </svg>
+            </div>
+            <div id="floating-meter" class="floating-meter" aria-hidden="true">
+              <span>LECTURA MULTÍMETRO</span>
+              <output id="floating-reading">—</output>
+              <p id="floating-help">Arrastrá las puntas roja y negra hasta bornes o cables.</p>
+            </div>
             </div>
             <div class="canvas-footer">
               <p id="editor-hint" aria-live="polite">Los circuitos del ejemplo están conectados. Accioná una llave o explorá la biblioteca.</p>
               <div class="wire-legend" aria-label="Colores visuales de los conductores">
                 <span><i class="wire-swatch swatch-phase"></i>Línea</span>
+                <span class="legend-tri" hidden><i class="wire-swatch swatch-phaseS"></i>Línea L2</span>
+                <span class="legend-tri" hidden><i class="wire-swatch swatch-phaseT"></i>Línea L3</span>
                 <span><i class="wire-swatch swatch-neutral"></i>Retorno</span>
                 <span><i class="wire-swatch swatch-traveler"></i>Viajero</span>
+                <span><i class="wire-swatch swatch-earth"></i>PE</span>
               </div>
             </div>
           </section>
@@ -202,7 +281,7 @@
 
         <footer class="disclaimer">
           <span class="disclaimer-icon" aria-hidden="true">!</span>
-          <p><b>Simulación educativa.</b> El esquema es conceptual y no representa una instalación para ejecutar. Los colores solo distinguen trazos de esta maqueta; no identifican conductores según normativa. No reemplaza asesoramiento profesional ni certifica instalaciones. Las referencias a AEA 90364 y a reglamentaciones locales vigentes deberán verificarse en fuentes oficiales antes de incorporarse.</p>
+          <p><b>Simulación educativa.</b> El esquema es conceptual y no representa una instalación para ejecutar. El medidor no mide consumo y sus bornes son ilustrativos, no instrucciones de conexión. Los colores solo distinguen trazos de esta maqueta; no identifican conductores según normativa. No reemplaza asesoramiento profesional ni certifica instalaciones. Las referencias a AEA 90364 y a reglamentaciones locales vigentes deberán verificarse en fuentes oficiales antes de incorporarse.</p>
         </footer>
       </main>
     </div>

@@ -292,6 +292,22 @@ h2 {
   line-height: 1.45;
 }
 
+.earth-notice {
+  margin: 8px 3px 12px;
+  color: #bdc9c0;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.simulation-status[data-state="fault"] {
+  border-color: #b75a48;
+  color: #ffd1bc;
+}
+
+.simulation-status[data-state="fault"] .status-pulse {
+  background: #fa7760;
+}
+
 .library-group {
   margin-bottom: 13px;
 }
@@ -620,6 +636,10 @@ h2 {
   cursor: not-allowed;
 }
 
+.canvas-frame {
+  position: relative;
+}
+
 .canvas-viewport {
   height: min(68vh, 700px);
   min-height: 470px;
@@ -627,6 +647,102 @@ h2 {
   background: #171a19;
   scrollbar-color: #3b4340 #1b1f1e;
   scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fault-alert {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #702b25;
+  color: #fff3e9;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.fault-alert[hidden],
+.floating-meter[hidden] {
+  display: none;
+}
+
+.fault-alert button {
+  padding: 5px 10px;
+  border: 1px solid #ffd1bc;
+  border-radius: 4px;
+  background: #471a17;
+  color: white;
+  cursor: pointer;
+}
+
+.fault-alert button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.floating-meter {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1;
+  min-width: 180px;
+  max-width: min(280px, 70%);
+  padding: 9px 14px;
+  border: 2px solid #cfa536;
+  border-radius: 9px;
+  background: #202a22;
+  box-shadow: 0 4px 12px #0009;
+  pointer-events: none;
+}
+
+.floating-meter span {
+  display: block;
+  margin-bottom: 4px;
+  color: #f3de93;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.floating-meter output {
+  display: block;
+  padding: 7px;
+  border-radius: 4px;
+  background: #c1d9a8;
+  color: #162317;
+  font: 700 clamp(20px, 3vw, 36px) monospace;
+  overflow-wrap: anywhere;
+}
+
+.floating-meter p {
+  margin: 6px 0 0;
+  color: #e2ebe0;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.socket-plate {
+  fill: #e6e9e3;
+  stroke: #8d9991;
+  stroke-width: 3;
+}
+
+.socket-inset {
+  fill: #f8faf5;
+  stroke: #a4aea7;
+  stroke-width: 2;
+}
+
+.socket-slot {
+  stroke: #29332d;
+  stroke-linecap: round;
+  stroke-width: 6;
+}
+
+.earth-symbol {
+  stroke: #a6d8a0;
+  stroke-linecap: round;
+  stroke-width: 5;
 }
 
 .canvas-viewport.is-drop-target .schematic {
@@ -637,10 +753,148 @@ h2 {
 .schematic {
   display: block;
   width: 1400px;
-  height: 1100px;
-  touch-action: none;
+  height: 1440px;
+  touch-action: pan-x pan-y;
   user-select: none;
 }
+
+.device-group,
+.terminal,
+.wire-bend-handle {
+  touch-action: none;
+}
+
+.schematic.is-connecting .device-group,
+.schematic.is-connecting .wire-bend-handle {
+  touch-action: auto;
+}
+
+.wire-draft {
+  fill: none;
+  stroke: #f3cf62;
+  stroke-width: 3;
+  stroke-dasharray: 8 6;
+  pointer-events: none;
+}
+
+.wire-draft-point {
+  fill: #f3cf62;
+  stroke: #302819;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.instrument-panel {
+  display: grid;
+  gap: 7px;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #46534b;
+  border-radius: 7px;
+  background: #222b26;
+  color: #dce5dd;
+  font-size: 11px;
+}
+
+.instrument-panel h3,
+.instrument-panel p {
+  margin: 0;
+}
+
+.instrument-panel label,
+.instrument-panel p {
+  color: #bdc9c0;
+  line-height: 1.4;
+}
+
+.instrument-panel select,
+.instrument-panel input,
+.instrument-panel button {
+  min-width: 0;
+  padding: 7px;
+  border: 1px solid #6c7d71;
+  border-radius: 4px;
+  background: #18211c;
+  color: #edf5ed;
+  font-size: 12px;
+}
+
+.instrument-panel button:disabled,
+.instrument-panel input:disabled {
+  opacity: .5;
+}
+
+#multimeter-reading {
+  padding: 8px;
+  border-radius: 4px;
+  background: #c1d9a8;
+  color: #162317;
+  font: 700 16px monospace;
+  overflow-wrap: anywhere;
+}
+
+.appliance-body {
+  fill: #d3d8d1;
+  stroke: #f3f5ef;
+  stroke-width: 3;
+}
+
+.appliance-screen {
+  fill: #45554a;
+}
+
+.appliance-label {
+  fill: #263b2b;
+  font: 700 11px "Segoe UI", sans-serif;
+}
+
+.instrument-body {
+  fill: #e3b640;
+  stroke: #765a19;
+  stroke-width: 4;
+  pointer-events: none;
+}
+
+.instrument-display {
+  fill: #c1d9a8;
+  stroke: #384b32;
+  stroke-width: 3;
+  pointer-events: none;
+}
+
+.instrument-text {
+  fill: #18271b;
+  font: 700 14px monospace;
+  pointer-events: none;
+}
+
+.probe-lead {
+  fill: none;
+  stroke-width: 4;
+  pointer-events: none;
+}
+
+.probe-lead.red { stroke: #ef5959; }
+.probe-lead.black { stroke: #141816; }
+.meter-probe { cursor: grab; touch-action: none; }
+.probe-hit-area { fill: transparent; pointer-events: all; }
+.probe-handle { pointer-events: none; }
+.probe-handle.red { fill: #e03d3d; }
+.probe-handle.black { fill: #161a18; stroke: #ccc; stroke-width: .8; }
+.probe-tip { fill: #e8ece8; stroke: #4a514c; stroke-width: .5; pointer-events: none; }
+
+.plug-cord {
+  fill: none;
+  stroke: #b7bfba;
+  stroke-width: 4;
+  pointer-events: none;
+}
+
+.plug { cursor: grab; touch-action: none; }
+.plug-hit-area { fill: transparent; pointer-events: all; }
+.plug-body { fill: #363e39; stroke: #e5e9e3; stroke-width: 1.5; pointer-events: none; }
+.plug-pin { stroke: #e3e7df; stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+.plug-connected { fill: #6bdf8b; pointer-events: none; }
 
 .canvas-footer {
   display: flex;
@@ -689,6 +943,10 @@ h2 {
 
 .swatch-traveler {
   background: #e2b35e;
+}
+
+.swatch-earth {
+  background: #75b96b;
 }
 
 .learning-strip {
@@ -906,29 +1164,47 @@ h2 {
   stroke-width: 1;
 }
 
-.protection-photo {
-  filter: drop-shadow(1px 3px 4px rgba(8, 10, 9, .52));
-  cursor: grab;
-  pointer-events: all;
+.protection-screw {
+  fill: #727a73;
+  stroke: #414841;
+  stroke-width: 2;
 }
 
-.device-group:active .protection-photo {
-  cursor: grabbing;
+.protection-screw-slot {
+  stroke: #202722;
+  stroke-width: 3;
+}
+
+.protection-indicator {
+  fill: #22b856;
+  stroke: #202722;
+  stroke-width: 2;
+}
+
+.protection-indicator.is-closed {
+  fill: #df3838;
+}
+
+.protection-test-label {
+  fill: #fff;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
 }
 
 .protection-state-bg {
-  fill: #70473e;
-  stroke: #9b675b;
+  fill: #355340;
+  stroke: #668f6d;
   stroke-width: 1;
 }
 
 .protection-state-bg.is-closed {
-  fill: #355340;
-  stroke: #668f6d;
+  fill: #70473e;
+  stroke: #9b675b;
 }
 
 .protection-state {
-  fill: #ffd5c8;
+  fill: #d3f0d7;
   font-family: "Segoe UI", sans-serif;
   font-size: 8px;
   font-weight: 700;
@@ -936,7 +1212,7 @@ h2 {
 }
 
 .protection-state.is-closed {
-  fill: #d3f0d7;
+  fill: #ffd5c8;
 }
 
 .device-detail {
@@ -1089,8 +1365,29 @@ h2 {
   stroke: #3788cc;
 }
 
+/* Instalación trifásica: L2 y L3 se distinguen de L1 (solo colores de la maqueta). */
+.wire-phaseS {
+  stroke: #4b5058;
+}
+
+.wire-phaseT {
+  stroke: #c24a43;
+}
+
+.swatch-phaseS {
+  background: #4b5058;
+}
+
+.swatch-phaseT {
+  background: #c24a43;
+}
+
 .wire-traveler {
   stroke: #b08d54;
+}
+
+.wire-earth {
+  stroke: #75b96b;
 }
 
 .wire-general {
@@ -1280,8 +1577,7 @@ h2 {
   }
 
   .library-hint,
-  .wire-help,
-  .reset-button {
+  .wire-help {
     display: none;
   }
 
@@ -1368,9 +1664,5 @@ h2 {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
-  }/* --- Fase A: glow por color del cable --- */
-.wire-phase.is-live    { color: #ac715a; }
-.wire-neutral.is-live  { color: #3788cc; }
-.wire-traveler.is-live { color: #b08d54; }
-.wire-general.is-live  { color: #777f7a; }
+  }
 }
